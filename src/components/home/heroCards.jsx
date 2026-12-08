@@ -32,9 +32,9 @@ const cards = [
   number: "02",
   label: "CURRENT PRACTICE",
   title: "Dr. Gaurav Jadon",
-  subtitle: "Consultant Pediatrician · Canadian Specialist Hospital",
+  subtitle: "Consultant Pediatrician",
   description:
-    "Currently practising at Canadian Specialist Hospital, Dubai, UAE, providing dedicated pediatric care for infants, children and adolescents.",
+    "Currently practice in Dubai ,UAE",
   icon: Stethoscope,
   color: "emerald",
   action: "View Hospital & Location",
