@@ -77,7 +77,7 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-3"
         >
           <Image
-            src="/logo.png"
+            src="/drlogo.jpeg"
             alt="Dr. Gaurav Jadon logo"
             width={56}
             height={56}
