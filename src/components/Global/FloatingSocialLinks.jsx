@@ -14,19 +14,19 @@ import {
 const socialLinks = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/your-page",
+    href: "https://www.facebook.com/drgauravjadon/",
     Icon: Facebook,
     color: "#1877F2",
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/your-page",
+    href: "https://www.instagram.com/drgauravjadon",
     Icon: Instagram,
     color: "#E1306C",
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/your-profile",
+    href: "https://www.linkedin.com/authwall?trk=gf&trkInfo=AQG6SVSq9zfg8wAAAaKIXv_oRLQxVSLPbINhJatLsaESrIo3KTlFj4jvk-UtPERT7TxyYzHXiELTTdZ0q-bQm4Ca0VumTx6Ni1UIu9QSF2T_zKgmj6hYIVvuulftaS9LEohpYFM=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fgauravjadon",
     Icon: Linkedin,
     color: "#0A66C2",
   },
