@@ -1,8 +1,11 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from '../components/Global/Navbar'
-import Footer from '../components/Global/Footer'
+
+import Navbar from "../components/Global/Navbar";
+import Footer from "../components/Global/Footer";
+import FloatingSocialLinks from "../components/Global/FloatingSocialLinks";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +19,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Dr. Gaurav Jadon | Consultant Pediatrician in Dubai",
-  description: "Dr. Gaurav Jadon is a Consultant Pediatrician with over 28 years of post-specialization experience across India, Kuwait, and the UAE.",
+  description:
+    "Dr. Gaurav Jadon is a Consultant Pediatrician with over 28 years of post-specialization experience across India, Kuwait, and the UAE.",
 };
 
 export default function RootLayout({
@@ -29,9 +33,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Navbar/>
+        <Navbar />
+
+        <FloatingSocialLinks />
+
         {children}
-        <Footer/>
+
+        <Footer />
       </body>
     </html>
   );

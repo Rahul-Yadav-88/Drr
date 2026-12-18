@@ -15,11 +15,17 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-const MAP_URL =
-  "https://www.google.com/maps/search/?api=1&query=Dubai%2C+United+Arab+Emirates";
+// Hospital details are used only for Google Maps navigation.
+const HOSPITAL_ADDRESS =
+  "Canadian Specialist Hospital, Abu Hail St, Behind Ministry of Environment and Water, Hor Al Anz East, Deira, Dubai, UAE";
 
-const MAP_EMBED_URL =
-  "https://maps.google.com/maps?q=Dubai%2C%20United%20Arab%20Emirates&t=&z=12&ie=UTF8&iwloc=&output=embed";
+const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  HOSPITAL_ADDRESS
+)}`;
+
+const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
+  HOSPITAL_ADDRESS
+)}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -133,7 +139,6 @@ export default function CurrentPracticePage() {
             animate="visible"
             className="max-w-3xl"
           >
-
             <motion.div
               variants={fadeUp}
               className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-2"
@@ -194,7 +199,7 @@ export default function CurrentPracticePage() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 rounded-full bg-emerald-400 px-7 py-4 text-sm font-bold text-[#071B1C] transition duration-300 hover:-translate-y-1 hover:bg-emerald-300"
               >
-                Explore Location
+                Get Directions
 
                 <ArrowUpRight
                   size={18}
@@ -206,11 +211,10 @@ export default function CurrentPracticePage() {
                 href="#hospital-location"
                 className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:border-cyan-300/50 hover:bg-cyan-300/10"
               >
-                View Map
+                Explore Location
                 <MapPin size={17} />
               </a>
             </motion.div>
-
           </motion.div>
 
           {/* Right Side Visual Card */}
@@ -220,7 +224,6 @@ export default function CurrentPracticePage() {
             transition={{ duration: 0.9, delay: 0.2 }}
             className="relative mx-auto w-full max-w-md"
           >
-
             <div className="absolute -inset-5 rounded-[40px] bg-gradient-to-br from-emerald-400/20 to-cyan-400/10 blur-2xl" />
 
             <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-[#123638] to-[#0B2426] p-7 shadow-2xl sm:p-9">
@@ -265,7 +268,6 @@ export default function CurrentPracticePage() {
                 <div className="my-8 h-px bg-white/10" />
 
                 <div className="flex items-center justify-between gap-4">
-
                   <div>
                     <p className="text-sm font-semibold text-white">
                       Dr. Gaurav Jadon
@@ -279,7 +281,6 @@ export default function CurrentPracticePage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-full border border-emerald-300/20 bg-emerald-300/10 text-emerald-300">
                     <Stethoscope size={22} />
                   </div>
-
                 </div>
 
               </div>
@@ -309,7 +310,6 @@ export default function CurrentPracticePage() {
                 </p>
               </div>
             </motion.div>
-
           </motion.div>
 
         </section>
@@ -322,9 +322,33 @@ export default function CurrentPracticePage() {
           viewport={{ once: true, amount: 0.2 }}
           className="grid gap-4 border-y border-white/10 py-10 md:grid-cols-3"
         >
-
           {details.map((item, index) => {
             const Icon = item.icon;
+
+            const content = (
+              <>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300 transition group-hover:bg-emerald-300/15">
+                  <Icon size={22} />
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">
+                    {item.label}
+                  </p>
+
+                  <p className="mt-2 text-sm font-semibold leading-6 text-white/90">
+                    {item.value}
+                  </p>
+
+                  {item.href && (
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs text-emerald-300">
+                      View on Google Maps
+                      <ArrowUpRight size={13} />
+                    </span>
+                  )}
+                </div>
+              </>
+            );
 
             return (
               <motion.div
@@ -337,48 +361,19 @@ export default function CurrentPracticePage() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Open practice location in Google Maps"
                     className="flex h-full items-start gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/30 hover:bg-white/[0.05]"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300 transition group-hover:bg-emerald-300/15">
-                      <Icon size={22} />
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">
-                        {item.label}
-                      </p>
-
-                      <p className="mt-2 text-sm font-semibold leading-6 text-white/90">
-                        {item.value}
-                      </p>
-
-                      <span className="mt-2 inline-flex items-center gap-1 text-xs text-emerald-300">
-                        View on Google Maps
-                        <ArrowUpRight size={13} />
-                      </span>
-                    </div>
+                    {content}
                   </a>
                 ) : (
                   <div className="flex h-full items-start gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/20 hover:bg-white/[0.05]">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300">
-                      <Icon size={22} />
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">
-                        {item.label}
-                      </p>
-
-                      <p className="mt-2 text-sm font-semibold leading-6 text-white/90">
-                        {item.value}
-                      </p>
-                    </div>
+                    {content}
                   </div>
                 )}
               </motion.div>
             );
           })}
-
         </motion.section>
 
         {/* About Practice */}
@@ -391,7 +386,6 @@ export default function CurrentPracticePage() {
             variants={stagger}
             className="mx-auto max-w-3xl text-center"
           >
-
             <motion.p
               variants={fadeUp}
               className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300"
@@ -419,7 +413,6 @@ export default function CurrentPracticePage() {
               development and wellbeing through informed and compassionate
               pediatric care.
             </motion.p>
-
           </motion.div>
 
           <motion.div
@@ -429,7 +422,6 @@ export default function CurrentPracticePage() {
             viewport={{ once: true, amount: 0.15 }}
             className="mt-14 grid gap-5 md:grid-cols-3"
           >
-
             {highlights.map((item, index) => {
               const Icon = item.icon;
 
@@ -439,7 +431,6 @@ export default function CurrentPracticePage() {
                   variants={fadeUp}
                   className="group rounded-3xl border border-white/10 bg-white/[0.035] p-7 transition duration-300 hover:-translate-y-2 hover:border-emerald-300/25 hover:bg-white/[0.06]"
                 >
-
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-300/10 text-emerald-300">
                     <Icon size={26} strokeWidth={1.6} />
                   </div>
@@ -451,11 +442,9 @@ export default function CurrentPracticePage() {
                   <p className="mt-4 text-sm leading-7 text-white/50">
                     {item.description}
                   </p>
-
                 </motion.div>
               );
             })}
-
           </motion.div>
 
         </section>
@@ -465,7 +454,6 @@ export default function CurrentPracticePage() {
           id="hospital-location"
           className="scroll-mt-10 pb-24"
         >
-
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -473,9 +461,7 @@ export default function CurrentPracticePage() {
             transition={{ duration: 0.7 }}
             className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end"
           >
-
             <div>
-
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
                 Practice Location
               </p>
@@ -489,10 +475,9 @@ export default function CurrentPracticePage() {
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-7 text-white/50 sm:text-base">
-                Explore the location in Dubai using the interactive map below.
-                Open Google Maps for navigation.
+                Find the practice location in Dubai using the interactive
+                map below. Open Google Maps for accurate navigation.
               </p>
-
             </div>
 
             <a
@@ -504,7 +489,6 @@ export default function CurrentPracticePage() {
               Open in Google Maps
               <ExternalLink size={17} />
             </a>
-
           </motion.div>
 
           {/* Google Maps */}
@@ -515,11 +499,9 @@ export default function CurrentPracticePage() {
             transition={{ duration: 0.8 }}
             className="overflow-hidden rounded-[28px] border border-white/10 bg-[#102C2D] p-2 shadow-2xl sm:rounded-[36px] sm:p-3"
           >
-
             <div className="relative h-[350px] overflow-hidden rounded-[22px] sm:h-[480px] sm:rounded-[28px]">
-
               <iframe
-                title="Dubai, United Arab Emirates location"
+                title="Practice Location - Dubai"
                 src={MAP_EMBED_URL}
                 width="100%"
                 height="100%"
@@ -528,13 +510,11 @@ export default function CurrentPracticePage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
-
             </div>
-
           </motion.div>
 
+          {/* Location Footer */}
           <div className="mt-5 flex flex-col gap-3 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-
             <a
               href={MAP_URL}
               target="_blank"
@@ -554,9 +534,7 @@ export default function CurrentPracticePage() {
               Get Directions
               <ArrowUpRight size={16} />
             </a>
-
           </div>
-
         </section>
 
         {/* Bottom CTA */}
@@ -567,13 +545,11 @@ export default function CurrentPracticePage() {
           transition={{ duration: 0.7 }}
           className="relative mb-20 overflow-hidden rounded-[32px] border border-emerald-300/15 bg-gradient-to-br from-[#123D3A] to-[#102829] px-7 py-12 text-center sm:px-12 sm:py-16"
         >
-
           <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-emerald-300/10 blur-3xl" />
 
           <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl" />
 
           <div className="relative">
-
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-300">
               <Stethoscope size={26} />
             </div>
@@ -600,14 +576,11 @@ export default function CurrentPracticePage() {
               View Location
               <Navigation size={17} />
             </a>
-
           </div>
-
         </motion.section>
 
         {/* Footer */}
         <footer className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-center sm:flex-row sm:text-left">
-
           <p className="text-xs text-white/40">
             © {new Date().getFullYear()} Dr. Gaurav Jadon. All rights reserved.
           </p>
@@ -618,7 +591,6 @@ export default function CurrentPracticePage() {
           >
             Back to Home
           </Link>
-
         </footer>
 
       </div>
